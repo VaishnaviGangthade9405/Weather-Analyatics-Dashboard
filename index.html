@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Analytics Dashboard</title>
+    <meta name="description" content="A professional weather data visualization dashboard featuring real-time interactive charts.">
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i data-lucide="cloud-sun" class="logo-icon"></i>
+                <span class="logo-text">Weatherly</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="nav-item active"><i data-lucide="layout-dashboard"></i> <span>Dashboard</span></a>
+                <a href="#" class="nav-item"><i data-lucide="bar-chart-2"></i> <span>Analytics</span></a>
+                <a href="#" class="nav-item"><i data-lucide="map"></i> <span>Satellite</span></a>
+                <a href="#" class="nav-item"><i data-lucide="settings"></i> <span>Settings</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar">VG</div>
+                    <div class="details">
+                        <span class="name">Vaishnavi G.</span>
+                        <span class="role">Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle"><i data-lucide="menu"></i></button>
+                    <div class="welcome-text">
+                        <h1>Weather Dashboard</h1>
+                        <p id="currentDate">Wednesday, April 15, 2026</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="city-selector">
+                        <i data-lucide="map-pin"></i>
+                        <select id="citySelect">
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Pune">Pune</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Bangalore">Bangalore</option>
+                        </select>
+                    </div>
+                    <button class="refresh-btn" id="refreshData" title="Refresh Live Data">
+                        <i data-lucide="refresh-cw"></i>
+                    </button>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i data-lucide="moon" class="dark-icon"></i>
+                        <i data-lucide="sun" class="light-icon hidden"></i>
+                    </button>
+                    <div class="time-display" id="currentTime">23:58:44</div>
+                </div>
+            </header>
+
+            <!-- Stats Overview -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon temp"><i data-lucide="thermometer"></i></div>
+                    <div class="stat-details">
+                        <span class="stat-label">Avg Temperature</span>
+                        <h3 id="avgTemp">28°C</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon humidity"><i data-lucide="droplets"></i></div>
+                    <div class="stat-details">
+                        <span class="stat-label">Humidity</span>
+                        <h3 id="currentHumidity">65%</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon wind"><i data-lucide="wind"></i></div>
+                    <div class="stat-details">
+                        <span class="stat-label">Wind Speed</span>
+                        <h3 id="currentWind">12 km/h</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon cloud"><i data-lucide="cloud"></i></div>
+                    <div class="stat-details">
+                        <span class="stat-label">Condition</span>
+                        <h3 id="currentCondition">Sunny</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-grid">
+                <div class="chart-container large">
+                    <div class="chart-header">
+                        <h3>Temperature Trends (7 Days)</h3>
+                        <div class="chart-actions">
+                            <span class="chart-unit">°C</span>
+                        </div>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="tempChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Humidity Analysis</h3>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="humidityChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Weather Conditions</h3>
+                    </div>
+                    <div class="canvas-wrapper small">
+                        <canvas id="conditionChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Wind Speed Segments</h3>
+                    </div>
+                    <div class="canvas-wrapper small">
+                        <canvas id="windChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loader -->
+        <div class="loader-overlay hidden" id="loader">
+            <div class="loader-content">
+                <div class="spinner"></div>
+                <p>Fetching latest weather data...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
